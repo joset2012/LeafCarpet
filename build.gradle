@@ -1,0 +1,60 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.meversation.LeafCarpet'
+version = '1.0.0'
+
+repositories {
+    // LeavesMC 官方仓库（leaves-api 的发布源）
+    maven {
+        name = 'LeavesMC'
+        url = 'https://repo.leavesmc.org/snapshots/'
+    }
+    // 腾讯Maven镜像源（优先使用，加速其他依赖）
+    maven {
+        name = 'Tencent Maven'
+        url = 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/'
+    }
+    // Maven中央仓库（作为备用）
+    mavenCentral()
+}
+
+dependencies {
+    // Leaves API：编译期使用，运行时由 Leaves 服务器提供，因此使用 compileOnly
+    compileOnly 'org.leavesmc.leaves:leaves-api:1.21.11-R0.1-SNAPSHOT'
+    compileOnly 'org.jetbrains:annotations:24.0.1'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// 插件构建任务：生成可直接放入 plugins 目录的 JAR
+tasks.register('buildPlugin', Jar) {
+    from sourceSets.main.output
+    archiveBaseName = project.name
+    archiveVersion = project.version
+
+    manifest {
+        attributes(
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version
+        )
+    }
+}
+
+build.dependsOn buildPlugin

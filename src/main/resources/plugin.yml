@@ -1,0 +1,19 @@
+name: LeafCarpet
+version: '1.0.0'
+main: org.meversation.LeafCarpet.LeavesPlugin
+api-version: '1.21'
+author: YourName
+description: A Leaves plugin development template built with Gradle
+
+# 命令配置
+commands:
+  leafcarpet:
+    description: Main LeafCarpet command
+    usage: /leafcarpet
+    permission: leafcarpet.command
+
+# 权限配置
+permissions:
+  leafcarpet.command:
+    description: Allows using /leafcarpet
+    default: true
